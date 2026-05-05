@@ -234,13 +234,7 @@
         function gameOver() {
             isGameOver = true;
             clearInterval(gameLoop);
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'white';
-            ctx.font = '20px Arial';
-            ctx.textAlign = 'center';
-            ctx.fillText('Game Over!', canvas.width / 2, canvas.height / 2);
-            startButton.textContent = 'Play Again';
+            drawGameOverScreen();
         }
 
         function update() {
@@ -255,6 +249,19 @@
             }
             drawBoard();
         }
+        function drawGameOverScreen() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'white';
+            ctx.font = '28px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Game Over!', canvas.width / 2, canvas.height / 2 - 10);
+
+            ctx.font = '18px Arial';
+            ctx.fillText('Press "Start" to play again', canvas.width / 2, canvas.height / 2 + 25);
+        }
+
 
         function startGame() {
             // Reset game state
